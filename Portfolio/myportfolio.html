@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khylle Chester Roque | Aspiring Full-Stack Developer</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --badge-bg: rgba(59, 130, 246, 0.12);
+      --badge-text: #60a5fa;
+      --nav-bg: rgba(9, 13, 22, 0.85);
+      --code-bg: #030712;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --radius: 16px;
+      --transition: all 0.25s ease;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: rgba(0, 0, 0, 0.08);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #059669;
+      --badge-bg: rgba(37, 99, 235, 0.08);
+      --badge-text: #2563eb;
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --code-bg: #f1f5f9;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 160px 0 90px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary), #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--badge-bg);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .hero-avatar {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 280px;
+      height: 320px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      box-shadow: var(--shadow);
+      background: var(--card-bg);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .location-tag {
+      position: absolute;
+      bottom: -16px;
+      background: var(--card-bg);
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      color: var(--text-muted);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* About Section */
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 36px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-item {
+      padding: 18px;
+      background: var(--code-bg);
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .highlight-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .highlight-item p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .skill-category {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .tag.learning {
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #f59e0b;
+      position: relative;
+    }
+
+    /* Featured Project */
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--primary);
+    }
+
+    .project-media {
+      background: var(--code-bg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.02);
+    }
+
+    .project-details {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feature-list li i {
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-wrapper h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .contact-wrapper p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .contact-channels {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 30px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 868px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-desc {
+        margin: 0 auto 30px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-avatar {
+        order: -1;
+      }
+
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-media {
+        min-height: 240px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand">
+          <i class="fa-solid fa-code"></i>
+          Portfolio
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+              <i class="fa-solid fa-sun" id="themeIcon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Internship & Junior Opportunities
+        </div>
+        <h1 class="hero-title">
+          Hi, I'm <span>Khylle Chester</span> Roque.
+        </h1>
+        <p class="hero-desc">
+          Aspiring Full-Stack Developer and 3rd-year BSIT student with a focus on building functional, structured web applications and practical backend logic.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-arrow-down"></i> View Projects
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fa-regular fa-envelope"></i> Get in Touch
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-avatar">
+        <div class="avatar-wrapper">
+          <!-- Reference to the provided image file -->
+          <img src="profile.jpg" alt="Khylle Chester S. Roque">
+        </div>
+        <div class="location-tag">
+          <i class="fa-solid fa-location-dot" style="color: #ef4444;"></i>
+          Trece Martires, Cavite, PH
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Overview</div>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-card">
+        <div class="about-text">
+          <p>
+            I am currently a third-year Bachelor of Science in Information Technology (BSIT) student at the <strong>National College of Science and Technology</strong>.
+          </p>
+          <p>
+            Web development is my primary focus because it allows me to build tangible applications that simplify day-to-day operations and solve real business problems. I am continuously reinforcing my fundamentals across frontend logic, backend implementation, and database architecture.
+          </p>
+          <p>
+            My objective is to land my first developer opportunity where I can collaborate with teams, contribute clean code, and adapt to modern industry standards.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <h4><i class="fa-solid fa-graduation-cap" style="color: var(--primary);"></i> Education</h4>
+            <p>3rd Year, Bachelor of Science in Information Technology (BSIT) at NCST</p>
+          </div>
+          <div class="highlight-item">
+            <h4><i class="fa-solid fa-terminal" style="color: var(--accent);"></i> Backend Concentration</h4>
+            <p>Practical application of PHP, MySQL, and business transaction workflows</p>
+          </div>
+          <div class="highlight-item">
+            <h4><i class="fa-solid fa-bullseye" style="color: #f59e0b;"></i> Objective</h4>
+            <p>Seeking an internship or junior developer role in web development</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Stack</div>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-category">
+            <i class="fa-solid fa-code" style="color: var(--primary);"></i> Frontend
+          </div>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-category">
+            <i class="fa-solid fa-server" style="color: var(--accent);"></i> Backend & Database
+          </div>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-category">
+            <i class="fa-solid fa-wrench" style="color: #ec4899;"></i> Tools & Workflow
+          </div>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-category">
+            <i class="fa-solid fa-book-bookmark" style="color: #f59e0b;"></i> Currently Exploring
+          </div>
+          <div class="tags">
+            <span class="tag learning"><i class="fa-regular fa-clock"></i> Laravel</span>
+            <span class="tag learning"><i class="fa-regular fa-clock"></i> Vue.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Project Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Showcase</div>
+        <h2 class="section-title">Featured Project</h2>
+      </div>
+
+      <div class="project-card">
+        <div class="project-media">
+          <!-- Reference to the screenshot of Kofee Manila POS -->
+          <img src="pos.png" alt="Coffee Shop Point of Sale System interface">
+        </div>
+
+        <div class="project-details">
+          <div>
+            <span class="project-badge">Web Application • Backend Focus</span>
+            <h3 class="project-title">POS System for Milk Tea & Coffee Shop</h3>
+            <p class="project-desc">
+              A business management and Point of Sale solution built for "Kofee Manila" to replace paper-based transaction logs with unified operational workflows.
+            </p>
+
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-check"></i> Point of Sale terminal</li>
+              <li><i class="fa-solid fa-check"></i> Role-Based Access (RBAC)</li>
+              <li><i class="fa-solid fa-check"></i> HRMS & Payroll tracking</li>
+              <li><i class="fa-solid fa-check"></i> Procurement management</li>
+            </ul>
+
+            <div class="project-tech">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML/CSS</span>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/Khylle2006/POS_KOFEE_MANILA" target="_blank" class="btn btn-secondary">
+              <i class="fa-brands fa-github"></i> Repository
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h3>Let's Connect</h3>
+        <p>
+          I am currently open to internship positions, junior web developer opportunities, and technical collaborations.
+        </p>
+
+        <div class="contact-channels">
+          <a href="mailto:khyllechester.roque07@gmail.com" class="btn btn-primary">
+            <i class="fa-regular fa-envelope"></i> Send an Email
+          </a>
+          <a href="https://github.com/Khylle2006" target="_blank" class="btn btn-secondary">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Khylle Chester S. Roque.</p>
+    </div>
+  </footer>
+
+  <!-- Theme Script -->
+  <script>
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        body.setAttribute('data-theme', 'light');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+    });
+  </script>
+</body>
+</html>
